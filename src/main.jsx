@@ -1,4 +1,4 @@
-import React,{useState,useMemo,useEffect, useCallback} from "react";
+import React,{useState,useMemo,useEffect, useCallback,useRef} from "react";
 import ReactDOM from "react-dom/client";
 
 
@@ -18,6 +18,9 @@ let solve=useCallback((n)=>{
 },[]);
 // let result=useMemo(()=>solve((febonaci)),[febonaci])
  useEffect(()=>setresult(solve(febonaci)),[febonaci]);
+  let money=useRef(0);
+ 
+
   return(
   <>
   <div>
@@ -29,6 +32,14 @@ let solve=useCallback((n)=>{
   <div>
     <h1>febonaci number is: {result}</h1>
     <input type="number" value={febonaci} onChange={(event)=>setfebonaci(Number(event.target.value))}/>
+  </div>
+
+  <div>
+    <h1>money value is {money.current}</h1>
+    <button onClick={()=>{money.current=money.current+1 
+        console.log(money.current)
+    }}>increase</button>
+    
   </div>
   </>
   )
